@@ -44,19 +44,19 @@
         <p>我和 Xbotics 团队做了 MahjongBot。它用摄像头识别手牌、定位每张牌，再通过路径规划控制机械臂，把选中的牌打出去。玩家也可以在网页上看牌、远程出牌。</p>
         <p>我们为机器人接入了语音识别和百度搭子智能体。玩家可以用语音交互，让搭子分析手牌、决定出哪张牌，再由机械臂执行。我们在成都百度搭子开放日现场展示了这套系统。</p>
       </div>
-      <video class="mahjong-demo" controls playsinline preload="none" poster="assets/mahjongbot-demo.jpg" src="assets/mahjongbot-demo.mp4" aria-label="MahjongBot 机械臂出牌实拍，无声演示"></video>
+      <video class="project-window mahjong-demo" controls playsinline preload="none" poster="assets/mahjongbot-demo.jpg" src="assets/mahjongbot-demo.mp4" aria-label="MahjongBot 机械臂出牌实拍，无声演示"></video>
     </article>
     <article class="case">
       <div><small>真机强化学习</small><h3>SO-101 Dual</h3>
         <p>在双臂平台上适配 RL Token。从遥操作采集示范开始，用 π0.5 做监督微调，再接入真机在线强化学习。</p>
         <p class="links"><a href="https://github.com/Jinfeng50/rlt_so101_dual">训练流程 ↗</a> · <a href="https://github.com/user-attachments/assets/4be130b2-9381-404e-81cc-ce5aa3d7d9ee">对照失败录像 ↗</a></p></div>
-      <figure class="strip"><div class="frames"><div><img src="assets/arm-06.jpg" alt="双臂操作第 6 秒"><time>00:06</time></div><div><img src="assets/arm-24.jpg" alt="双臂操作第 24 秒"><time>00:24</time></div><div><img src="assets/arm-42.jpg" alt="双臂操作第 42 秒"><time>00:42</time></div></div><figcaption>同一次成功操作中的三个时刻</figcaption></figure>
+      <figure><div class="project-window frames"><div><img src="assets/arm-06.jpg" alt="双臂操作第 6 秒"><time>00:06</time></div><div><img src="assets/arm-24.jpg" alt="双臂操作第 24 秒"><time>00:24</time></div><div><img src="assets/arm-42.jpg" alt="双臂操作第 42 秒"><time>00:42</time></div></div><figcaption>同一次成功操作中的三个时刻</figcaption></figure>
     </article>
     <article class="case"><div><small>多机器人决策</small><h3>MotrixArena S2</h3>
       <p>为 3 对 3 仿真足球赛编写团队策略。前锋追球推进，支援队员配合，守门员保护球门。决策端通过 ZeroMQ 将速度指令传给仿真器。</p>
       <p class="links"><a href="https://github.com/Jinfeng50/MotrixArenaS2-soccer">决策代码与步态模型 ↗</a></p></div>
-      <figure class="project-art">
-        <img src="assets/motrixarena-s2.webp" width="1600" height="329" alt="MotrixArena S2 赛事插画，三名机器人在球门之间带球推进">
+      <figure>
+        <img class="project-window" src="assets/motrixarena-s2.webp" width="1600" height="329" alt="MotrixArena S2 赛事插画，三名机器人在球门之间带球推进">
         <figcaption><a href="https://competition.d-robotics.cc/competition-zone/s2-football">MotrixArena S2 赛事宣传图 · 地瓜机器人 ↗</a></figcaption>
       </figure>
     </article>
@@ -64,17 +64,18 @@
       <div><small>社区共创 · 21 讲实践课程</small><h3>Xbotics 具身智能手册</h3>
         <p>我为 Xbotics 具身智能手册撰写了第 4 讲《传感器与感知基础》。我用机械臂抓取桌上物体的例子，讲解怎样用深度图求出目标的三维位置，再通过手眼标定，把相机看到的位置换算到机器人坐标系中。</p>
         <p class="links"><a href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-Embodied-AI-Handbook/blob/HEAD/docs/part1-system-basics/04-sensors-coordinates.md">读第 4 讲 ↗</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-Embodied-AI-Handbook">完整手册 ↗</a></p></div>
-      <figure class="project-art">
-        <a href="assets/xbotics-sensor-frames.webp"><img src="assets/xbotics-sensor-frames.webp" width="1536" height="1024" alt="机械臂面向桌上的蓝色方块，图中标出了机体、相机和末端执行器各自的坐标系"></a>
+      <figure>
+        <a class="project-window" href="assets/xbotics-sensor-frames.webp"><img src="assets/xbotics-sensor-frames.webp" width="1536" height="1024" alt="机械臂面向桌上的蓝色方块，图中标出了机体、相机和末端执行器各自的坐标系"></a>
         <figcaption>第 4 讲 · 图 4-10　机器人上的传感器坐标系</figcaption>
       </figure>
     </article>
     <article class="case">
       <div><small>视觉语言动作模型评测</small><h3>π0.5 × LIBERO</h3>
       <p>让机械臂按指令把木柜上的黑碗放到盘子上。项目录像展示一次成功操作，表中汇总四个任务集各 500 次试验的成功率。</p>
-      <p class="links"><a href="https://github.com/Jinfeng50/openpi-libero-reproduction/blob/main/docs/results.md">完整评测记录 ↗</a></p></div>
-      <div class="bench"><video controls playsinline preload="none" poster="assets/libero.jpg" src="assets/libero.mp4" aria-label="黑碗放置仿真录像"></video>
-      <table><caption>LIBERO 成功率</caption><thead><tr><th>任务集</th><th>官方权重</th><th>全量微调</th></tr></thead><tbody><tr><th>Spatial</th><td>98.2%</td><td>98.4%</td></tr><tr><th>Object</th><td>98.8%</td><td>98.4%</td></tr><tr><th>Goal</th><td>96.8%</td><td>96.8%</td></tr><tr><th>LIBERO-10</th><td>92.6%</td><td>91.8%</td></tr><tr><th>平均</th><td>96.60%</td><td>96.35%</td></tr></tbody></table></div>
+      <p class="links"><a href="https://github.com/Jinfeng50/openpi-libero-reproduction/blob/main/docs/results.md">完整评测记录 ↗</a></p>
+        <table><caption>LIBERO 成功率</caption><thead><tr><th>任务集</th><th>官方权重</th><th>全量微调</th></tr></thead><tbody><tr><th>Spatial</th><td>98.2%</td><td>98.4%</td></tr><tr><th>Object</th><td>98.8%</td><td>98.4%</td></tr><tr><th>Goal</th><td>96.8%</td><td>96.8%</td></tr><tr><th>LIBERO-10</th><td>92.6%</td><td>91.8%</td></tr><tr><th>平均</th><td>96.60%</td><td>96.35%</td></tr></tbody></table>
+      </div>
+      <video class="project-window" controls playsinline preload="none" poster="assets/libero.jpg" src="assets/libero.mp4" aria-label="黑碗放置仿真录像"></video>
     </article>
   </section>
   <section id="research">

@@ -43,15 +43,19 @@ footer a { color: var(--blue); }
 .case h3 { font-size: clamp(30px,3.4vw,48px); font-weight: 500; }
 .links, .paper p + p { margin-top: 16px; }
 .links a, .section-head a, figcaption a { color: var(--blue); }
-.frames { display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; }
-.frames img, .featured img { display: block; width: 100%; }
-.frames time { font: 12px monospace; }
-.bench { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1fr); align-items: center; gap: 16px; }
-.bench video { aspect-ratio: 1; }
+#projects { --window-width: 480px; --window-height: 320px; }
+.case figure { width: min-content; justify-self: center; padding: 0; border: 0; background: none; }
+.project-window { display: block; width: var(--window-width); height: var(--window-height); justify-self: center; object-fit: contain; background: white; }
+.project-window img, .featured img { display: block; width: 100%; }
+.project-window img { height: 100%; object-fit: contain; }
+video.project-window { background: #18201d; }
+video.mahjong-demo { object-fit: cover; }
+.frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 2fr 1fr; gap: 3px; background: var(--paper); }
+.frames div { position: relative; min-height: 0; background: #18201d; }
+.frames div:first-child { grid-column: 1 / -1; }
+.frames time { position: absolute; bottom: 3px; left: 3px; padding: 2px 4px; background: #18201d; color: white; font: 12px monospace; }
 #mahjongbot p + p { margin-top: .75rem; }
-@media (max-width: 700px) and (orientation: portrait) {
-  .mahjong-demo { width: min(100%, 20rem); aspect-ratio: 9/16; object-fit: cover; justify-self: center; }
-}
+.case table { margin-top: 16px; }
 table { width: 100%; font-size: .85rem; font-variant-numeric: tabular-nums; border-collapse: collapse; text-align: right; }
 caption, th:first-child { text-align: left; }
 caption { font-weight: bold; }
@@ -62,20 +66,12 @@ td, th { padding: 5px 0; border-bottom: 1px solid var(--line); }
 .paper figure { background: white; }
 @media(max-width:700px) {
   .case, .featured { grid-template-columns: 1fr; gap: 20px; }
-  .bench { gap: 10px; }
 }
-@media(max-width:420px) { .bench { grid-template-columns: 1fr; } .bench video { max-width: 224px; } }
-.project-art img { display: block; width: 100%; height: auto; }
-#xbotics figure { width: 506px; max-width: 100%; justify-self: center; }
-#xbotics figure a { display: block; height: 320px; background: white; }
-#xbotics figure img { height: 100%; object-fit: contain; }
 @media (max-width: 1023px) {
-  #xbotics figure { width: 326px; }
-  #xbotics figure a { height: 200px; }
+  #projects { --window-width: 300px; --window-height: 200px; }
 }
 @media (max-width: 369px) {
-  #xbotics figure { width: 266px; }
-  #xbotics figure a { height: 160px; }
+  #projects { --window-width: 240px; --window-height: 160px; }
 }
 #blog { border-top: 2px solid var(--ink); padding: 24px 0; }
 .posts { list-style: none; margin: 0; padding: 0; }

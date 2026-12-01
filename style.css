@@ -66,6 +66,17 @@ td, th { padding: 5px 0; border-bottom: 1px solid var(--line); }
 }
 @media(max-width:420px) { .bench { grid-template-columns: 1fr; } .bench video { max-width: 224px; } }
 .project-art img { display: block; width: 100%; height: auto; }
+#xbotics figure { width: 506px; max-width: 100%; justify-self: center; }
+#xbotics figure a { display: block; height: 320px; background: white; }
+#xbotics figure img { height: 100%; object-fit: contain; }
+@media (max-width: 1023px) {
+  #xbotics figure { width: 326px; }
+  #xbotics figure a { height: 200px; }
+}
+@media (max-width: 369px) {
+  #xbotics figure { width: 266px; }
+  #xbotics figure a { height: 160px; }
+}
 #blog { border-top: 2px solid var(--ink); padding: 24px 0; }
 .posts { list-style: none; margin: 0; padding: 0; }
 .posts li { border-top: 1px solid var(--line); }

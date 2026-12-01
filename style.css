@@ -48,7 +48,10 @@ footer a { color: var(--blue); }
 .frames time { font: 12px monospace; }
 .bench { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1fr); align-items: center; gap: 16px; }
 .bench video { aspect-ratio: 1; }
-.mahjong-demo { width: min(100%, 16rem); aspect-ratio: 9/16; justify-self: center; }
+#mahjongbot p + p { margin-top: .75rem; }
+@media (max-width: 700px) and (orientation: portrait) {
+  .mahjong-demo { width: min(100%, 20rem); aspect-ratio: 9/16; object-fit: cover; justify-self: center; }
+}
 table { width: 100%; font-size: .85rem; font-variant-numeric: tabular-nums; border-collapse: collapse; text-align: right; }
 caption, th:first-child { text-align: left; }
 caption { font-weight: bold; }

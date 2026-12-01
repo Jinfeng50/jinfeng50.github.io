@@ -51,23 +51,29 @@
         <p class="links"><a href="https://github.com/Jinfeng50/rlt_so101_dual">训练流程 ↗</a> · <a href="https://github.com/user-attachments/assets/4be130b2-9381-404e-81cc-ce5aa3d7d9ee">对照失败录像 ↗</a></p></div>
       <figure class="strip"><div class="frames"><div><img src="assets/arm-06.jpg" alt="双臂操作第 6 秒"><time>00:06</time></div><div><img src="assets/arm-24.jpg" alt="双臂操作第 24 秒"><time>00:24</time></div><div><img src="assets/arm-42.jpg" alt="双臂操作第 42 秒"><time>00:42</time></div></div><figcaption>同一次成功操作中的三个时刻</figcaption></figure>
     </article>
+    <article class="case"><div><small>多机器人决策</small><h3>MotrixArena S2</h3>
+      <p>为 3 对 3 仿真足球赛编写团队策略。前锋追球推进，支援队员配合，守门员保护球门。决策端通过 ZeroMQ 将速度指令传给仿真器。</p>
+      <p class="links"><a href="https://github.com/Jinfeng50/MotrixArenaS2-soccer">决策代码与步态模型 ↗</a></p></div>
+      <figure class="project-art">
+        <img src="assets/motrixarena-s2.webp" width="1600" height="329" alt="MotrixArena S2 赛事插画，三名机器人在球门之间带球推进">
+        <figcaption><a href="https://competition.d-robotics.cc/competition-zone/s2-football">MotrixArena S2 赛事宣传图 · 地瓜机器人 ↗</a></figcaption>
+      </figure>
+    </article>
+    <article class="case" id="xbotics">
+      <div><small>社区共创 · 21 讲实践课程</small><h3>Xbotics 具身智能手册</h3>
+        <p>我与 Xbotics 社区一起编写具身智能教程，参与了第 3 讲「机器人本体与控制基础」和第 4 讲「传感器与感知基础」。这两讲串起了两个实操问题：机器人怎样执行策略给出的动作，又怎样在不同坐标系里理解传感器观测？</p>
+        <p class="links"><a href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-Embodied-AI-Handbook/blob/HEAD/docs/part1-system-basics/03-robot-body-control.md">读第 3 讲 ↗</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-Embodied-AI-Handbook/blob/HEAD/docs/part1-system-basics/04-sensors-coordinates.md">读第 4 讲 ↗</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-Embodied-AI-Handbook">完整手册 ↗</a></p></div>
+      <figure class="project-art course-poster">
+        <a href="assets/xbotics-course-poster.webp"><img src="assets/xbotics-course-poster.webp" width="720" height="960" alt="《机器人本体与控制基础》课程海报，人形机器人、四足机器人和机械臂同台展示"></a>
+        <figcaption>Xbotics 手册 · 第 3 讲课程海报</figcaption>
+      </figure>
+    </article>
     <article class="case">
       <div><small>视觉语言动作模型评测</small><h3>π0.5 × LIBERO</h3>
       <p>让机械臂按指令把木柜上的黑碗放到盘子上。项目录像展示一次成功操作，表中汇总四个任务集各 500 次试验的成功率。</p>
       <p class="links"><a href="https://github.com/Jinfeng50/openpi-libero-reproduction/blob/main/docs/results.md">完整评测记录 ↗</a></p></div>
       <div class="bench"><video controls playsinline preload="none" poster="assets/libero.jpg" src="assets/libero.mp4" aria-label="黑碗放置仿真录像"></video>
       <table><caption>LIBERO 成功率</caption><thead><tr><th>任务集</th><th>官方权重</th><th>全量微调</th></tr></thead><tbody><tr><th>Spatial</th><td>98.2%</td><td>98.4%</td></tr><tr><th>Object</th><td>98.8%</td><td>98.4%</td></tr><tr><th>Goal</th><td>96.8%</td><td>96.8%</td></tr><tr><th>LIBERO-10</th><td>92.6%</td><td>91.8%</td></tr><tr><th>平均</th><td>96.60%</td><td>96.35%</td></tr></tbody></table></div>
-    </article>
-    <article class="case"><div><small>多机器人决策</small><h3>MotrixArena S2</h3>
-      <p>为 3 对 3 仿真足球赛编写团队策略。前锋追球推进，支援队员配合，守门员保护球门。决策端通过 ZeroMQ 将速度指令传给仿真器。</p>
-      <p class="links"><a href="https://github.com/Jinfeng50/MotrixArenaS2-soccer">决策代码与步态模型 ↗</a></p></div>
-      <figure class="field-wrap"><div class="field" role="img" aria-label="球场角色示意，从左至右为守门、支援和前锋"><span>守门</span><span>支援</span><span>前锋</span></div><figcaption>三人角色站位示意</figcaption></figure>
-    </article>
-    <article class="case" id="xbotics">
-      <div><small>社区共创 · 21 讲实践课程</small><h3>Xbotics 具身智能手册</h3>
-        <p>我与 Xbotics 社区一起编写具身智能教程，参与了第 3 讲「机器人本体与控制基础」和第 4 讲「传感器与感知基础」。这两讲串起了两个实操问题：机器人怎样执行策略给出的动作，又怎样在不同坐标系里理解传感器观测？</p>
-        <p class="links"><a href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-Embodied-AI-Handbook/blob/HEAD/docs/part1-system-basics/03-robot-body-control.md">读第 3 讲 ↗</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-Embodied-AI-Handbook/blob/HEAD/docs/part1-system-basics/04-sensors-coordinates.md">读第 4 讲 ↗</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-Embodied-AI-Handbook">完整手册 ↗</a></p></div>
-      <figure><a href="assets/xbotics-lecture3.webp"><img class="lecture" src="assets/xbotics-lecture3.webp" alt="第 3 讲图 3-1，展示机器人动作的观测、策略与执行接口"></a><figcaption>Xbotics 手册 · 第 3 讲图 3-1</figcaption></figure>
     </article>
   </section>
   <section id="research">

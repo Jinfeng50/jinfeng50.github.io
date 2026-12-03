@@ -3,146 +3,153 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jinfeng Chen · 机器人学习与实验</title>
-  <link rel="stylesheet" href="style.css?v=projects-wide-1">
+  <meta name="description" content="Jinfeng Chen 的个人主页：机器人学习、具身智能与多传感器感知，记录学术成果、开源项目和技术实践。">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <title>Jinfeng Chen · 机器人学习与具身智能</title>
+  <link rel="icon" type="image/png" href="assets/avatar.png">
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('jinfeng-theme'); } catch (_) {}
+      if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0e1720' : '#ffffff';
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=academic-1">
+  <script src="script.js?v=academic-1" defer></script>
 </head>
 <body>
-<header>
-  <a class="brand" href="#top" lang="en">Jinfeng Chen<span>.</span></a>
-  <nav aria-label="主导航">
-    <a href="#projects">项目</a><a href="#research">学术成果</a>
-    <a href="#blog">博客</a>
-  </nav>
-</header>
-<main id="top">
-  <section class="hero" aria-labelledby="name">
-    <div>
-      <p class="subject">机器人学习 / 具身智能</p>
-      <h1 id="name" lang="en">Jinfeng <i>Chen.</i></h1>
-      <div class="intro">
-        <p>我来自中国，目前就读于电子科技大学信息与通信工程学院。我的研究关注多传感器感知与机器人学习，从融合相机和激光雷达数据做三维检测，到在仿真和真实机械臂上评测操作策略。</p>
-        <p>我把实验复现的步骤和遇到的问题写进技术博客，也参与编写 Xbotics 具身智能手册。平时用 Python、Linux 和 Docker 做实验，也使用 Java 和 Bash。</p>
-      </div>
-      <a class="button" href="#projects">浏览项目 ↓</a>
-      <a class="profile" href="mailto:chenjinfeng50@gmail.com">chenjinfeng50@gmail.com</a>
-      <div class="profile-links" role="group" aria-label="个人主页与公开账号">
-        <a href="https://github.com/Jinfeng50">GitHub ↗</a>
-        <a href="https://gitee.com/sh-shqi">Gitee ↗</a>
-        <a href="https://notes.chenjinfeng.com/">博客 ↗</a>
-        <a href="https://scholar.google.com/citations?user=yyM7Y9EAAAAJ">Google Scholar ↗</a>
-        <a href="https://www.zhihu.com/people/yanzongs">知乎 ↗</a>
-        <a href="https://space.bilibili.com/38971010">哔哩哔哩 ↗</a>
-      </div>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="mobile-header">
+    <a class="mobile-brand" href="#top"><img src="assets/avatar.png" width="32" height="32" alt=""><span>Jinfeng Chen</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="打开导航"><span></span><span></span></button>
+  </header>
+  <button class="drawer-backdrop" type="button" aria-label="关闭导航" tabindex="-1" hidden></button>
+  <aside class="sidebar" id="sidebar" aria-label="个人信息与导航">
+    <div class="identity">
+      <a class="avatar-link" href="#top" aria-label="Jinfeng Chen，回到首页"><img class="avatar" src="assets/avatar.png" width="84" height="84" alt="Jinfeng Chen 的 GitHub 头像"></a>
+      <a class="sidebar-name" href="#top">Jinfeng Chen</a>
+      <p class="affiliation">电子科技大学 · UESTC</p>
+      <a class="email" href="mailto:chenjinfeng50@gmail.com">chenjinfeng50@gmail.com</a>
     </div>
-  </section>
-  <section id="projects">
-    <h2>精选项目</h2>
-    <article class="case" id="mahjongbot">
-      <div>
-        <small>Xbotics · 麻将机器人</small>
-        <h3>MahjongBot</h3>
-        <p>我和 Xbotics 团队做了 MahjongBot。它用摄像头识别手牌、定位每张牌，再通过路径规划控制机械臂，把选中的牌打出去。玩家也可以在网页上看牌、远程出牌。</p>
-        <p>我们为机器人接入了语音识别和百度搭子智能体。玩家可以用语音交互，让搭子分析手牌、决定出哪张牌，再由机械臂执行。我们在成都百度搭子开放日现场展示了这套系统。</p>
-      </div>
-      <video class="project-window mahjong-demo" controls playsinline preload="none" poster="assets/mahjongbot-demo.jpg" src="assets/mahjongbot-demo.mp4" aria-label="MahjongBot 机械臂出牌实拍，无声演示"></video>
-    </article>
-    <article class="case">
-      <div><small>真机强化学习</small><h3>SO-101 Dual</h3>
-        <p>在双臂平台上适配 RL Token。从遥操作采集示范开始，用 π0.5 做监督微调，再接入真机在线强化学习。</p>
-        <p class="links"><a href="https://github.com/Jinfeng50/rlt_so101_dual">训练流程 ↗</a> · <a href="https://github.com/user-attachments/assets/4be130b2-9381-404e-81cc-ce5aa3d7d9ee">对照失败录像 ↗</a></p></div>
-      <figure><div class="project-window frames"><div><img src="assets/arm-06.jpg" alt="双臂操作第 6 秒"><time>00:06</time></div><div><img src="assets/arm-24.jpg" alt="双臂操作第 24 秒"><time>00:24</time></div><div><img src="assets/arm-42.jpg" alt="双臂操作第 42 秒"><time>00:42</time></div></div><figcaption>同一次成功操作中的三个时刻</figcaption></figure>
-    </article>
-    <article class="case"><div><small>多机器人决策</small><h3>MotrixArena S2</h3>
-      <p>为 3 对 3 仿真足球赛编写团队策略。前锋追球推进，支援队员配合，守门员保护球门。决策端通过 ZeroMQ 将速度指令传给仿真器。</p>
-      <p class="links"><a href="https://github.com/Jinfeng50/MotrixArenaS2-soccer">决策代码与步态模型 ↗</a></p></div>
-      <figure>
-        <img class="project-window" src="assets/motrixarena-s2.webp" width="448" height="92" alt="MotrixArena S2 赛事插画，三名机器人在球门之间带球推进">
-        <figcaption><a href="https://competition.d-robotics.cc/competition-zone/s2-football">MotrixArena S2 赛事宣传图 · 地瓜机器人 ↗</a></figcaption>
-      </figure>
-    </article>
-    <article class="case" id="xbotics">
-      <div><small>社区共创 · 21 讲实践课程</small><h3>Xbotics 具身智能手册</h3>
-        <p>我为 Xbotics 具身智能手册撰写了第 4 讲《传感器与感知基础》。我用机械臂抓取桌上物体的例子，讲解怎样用深度图求出目标的三维位置，再通过手眼标定，把相机看到的位置换算到机器人坐标系中。</p>
-        <p class="links"><a href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-Embodied-AI-Handbook/blob/HEAD/docs/part1-system-basics/04-sensors-coordinates.md">读第 4 讲 ↗</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-Embodied-AI-Handbook">完整手册 ↗</a></p></div>
-      <figure>
-        <a class="project-window" href="assets/xbotics-sensor-frames.webp"><img src="assets/xbotics-sensor-frames.webp" width="378" height="252" alt="机械臂面向桌上的蓝色方块，图中标出了机体、相机和末端执行器各自的坐标系"></a>
-        <figcaption>第 4 讲 · 图 4-10　机器人上的传感器坐标系</figcaption>
-      </figure>
-    </article>
-    <article class="case">
-      <div><small>视觉语言动作模型评测</small><h3>π0.5 × LIBERO</h3>
-      <p>让机械臂按指令把木柜上的黑碗放到盘子上。项目录像展示一次成功操作，表中汇总四个任务集各 500 次试验的成功率。</p>
-      <p class="links"><a href="https://github.com/Jinfeng50/openpi-libero-reproduction/blob/main/docs/results.md">完整评测记录 ↗</a></p>
-        <table><caption>LIBERO 成功率</caption><thead><tr><th>任务集</th><th>官方权重</th><th>全量微调</th></tr></thead><tbody><tr><th>Spatial</th><td>98.2%</td><td>98.4%</td></tr><tr><th>Object</th><td>98.8%</td><td>98.4%</td></tr><tr><th>Goal</th><td>96.8%</td><td>96.8%</td></tr><tr><th>LIBERO-10</th><td>92.6%</td><td>91.8%</td></tr><tr><th>平均</th><td>96.60%</td><td>96.35%</td></tr></tbody></table>
-      </div>
-      <video class="project-window" controls playsinline preload="none" poster="assets/libero.jpg" src="assets/libero.mp4" aria-label="黑碗放置仿真录像"></video>
-    </article>
-  </section>
-  <section id="research">
-    <div class="section-head"><h2>学术成果</h2><a href="https://scholar.google.com/citations?user=yyM7Y9EAAAAJ">Google Scholar ↗</a></div>
-    <article class="paper featured"><div><small>Findings of EMNLP · 2026</small><h3><a href="https://aclanthology.org/2026.findings-emnlp.1125/">AeroVerifier: A Typed Spatial Verifier for Frozen Vision-Language Models in Aerial Visual Question Answering ↗</a></h3>
-      <p><strong>Jinfeng Chen</strong>, Mengfan Yang, Jianyu Zhu, Zhicheng Zhou, Jing Liang</p>
-      <p>把航拍空间问题编译成带类型的程序，在物体级三维证据上执行，再把答案和逐阶段诊断反馈给视觉语言模型。</p></div>
-      <figure><a href="assets/aeroverifier-fig1.png"><img src="assets/aeroverifier-fig1.png" alt="AeroVerifier 主架构，从航拍问题到程序执行和反馈修正，点击查看原图"></a><figcaption><span>图 1 · AeroVerifier 主架构</span><a href="https://aclanthology.org/2026.findings-emnlp.1125.pdf#page=2">正文第 2 页 ↗</a></figcaption></figure>
-    </article>
-    <article class="paper featured">
-      <div><small>IEEE IGARSS · 2026</small><h3><a href="https://doi.org/10.1109/igarss60577.2026.11730526">RASAV: Reliability-Aware SAR-AIS Verification for Dark Ship Detection ↗</a></h3><p><strong>Jinfeng Chen</strong>, Zhicheng Zhou, Tianye Yu, Jing Liang</p>
-        <p>雷达图像里的海杂波可能被误判为船只。RASAV 为检测结果估计可靠性，再与船舶自动识别系统（AIS）记录核对，帮助审核人员优先检查可靠且没有匹配记录的候选。</p></div>
-      <figure><a href="assets/rasav-fig2.png"><img src="assets/rasav-fig2.png" alt="从雷达候选、可靠性校准到 AIS 核验"></a>
-        <figcaption>图 2 · RASAV 三层核验框架 · 正文第 2 页</figcaption></figure>
-    </article>
-    <article class="paper featured">
-      <div><small>Pattern Recognition · 2026</small><h3><a href="https://doi.org/10.1016/j.patcog.2026.113707">DGNNF: Dynamic Graph Neural Network Fusion for 3D object detection ↗</a></h3><p>Zhicheng Zhou, Tianye Yu, <strong>Jinfeng Chen</strong>, Jing Liang</p>
-        <p>DGNNF 从图像中的二维检测框划定激光点云的三维候选区域，再结合物体类别与几何信息为点分配权重。动态图网络利用这些点及其邻域关系估计三维检测框。</p></div>
-      <figure><a href="assets/dgnnf-fig1.png"><img src="assets/dgnnf-fig1.png" alt="图关系、特征融合与三维检测框"></a>
-        <figcaption>图 1 · DGNNF 图像与点云融合框架 · 作者稿第 8 页</figcaption></figure>
-    </article>
-    <article class="paper featured">
-      <div><small>International Conference on Artificial Intelligence and Smart Life · 2026</small><h3><a href="https://doi.org/10.1145/3848774.3848804">AW-PMBM: An Awareness-Driven PMBM Filter for Multi-Target Tracking in Intelligent Transportation ↗</a></h3><p>Tianye Yu, Zhicheng Zhou, <strong>Jinfeng Chen</strong>, Jing Liang</p>
-        <p>车辆被遮挡时，跟踪器容易丢失已有轨迹。AW-PMBM 利用预测运动轨迹保留目标假设，并按观测关联的歧义程度调整计算量。论文在 KITTI 城市交通序列上评估了轨迹连续性。</p></div>
-      <figure><a href="assets/aw-pmbm-fig1.png"><img src="assets/aw-pmbm-fig1.png" alt="AW-PMBM 的观测输入、运动感知轨迹起始、数据关联与滤波更新"></a>
-        <figcaption>图 1 · AW-PMBM 滤波框架 · 正文第 1 页</figcaption></figure>
-    </article>
-    <article class="paper featured" id="hgta">
-      <div><small>IEEE GLOBECOM · 2026 · 已录用</small>
-        <h3>HGTA: Hybrid Graph-Temporal Architecture for Trajectory Association in IoT Sensor Networks</h3>
-        <p>Zhicheng Zhou, Tianye Yu, <strong>Jinfeng Chen</strong>, Jing Liang</p>
-        <p>不同传感器的采样频率和测量偏差各异，同一物体可能留下形态不同的轨迹。HGTA 提取每段轨迹的短时动作和整体趋势，再通过跨传感器图注意力比较运动特征，估计两段轨迹来自同一物体的概率。</p></div>
-      <figure><a href="assets/hgta-fig1.png"><img src="assets/hgta-fig1.png" alt="HGTA 的多尺度时序编码、传感器来源编码、跨传感器图注意力及轨迹关联预测"></a>
-        <figcaption>图 1 · HGTA 跨传感器轨迹关联架构 · 正文第 2 页</figcaption></figure>
-    </article>
-  </section>
-  <section id="blog" aria-labelledby="blog-title">
-    <div class="section-head"><h2 id="blog-title">博客文章</h2><a href="https://notes.chenjinfeng.com/">进入博客 ↗</a></div>
-    <ul class="posts">
-      <li><a href="https://notes.chenjinfeng.com/notes/embodied-models-generalization-overfitting.html">
-        <time datetime="2026-11-27">2026-11-27</time>
-        <div><h3>训练误差很低，机器人为什么还是会失败？具身模型与语言模型的泛化问题</h3><p>从风险定义、轨迹数据和闭环分布出发，区分过拟合、分布偏移、目标不一致与控制接口问题，并设计能区分这些解释的实验。</p></div>
-        <span aria-hidden="true">↗</span>
-      </a></li>
-      <li><a href="https://notes.chenjinfeng.com/notes/embodied-rl-paradigms.html">
-        <time datetime="2026-11-27">2026-11-27</time>
-        <div><h3>具身强化学习的技术图谱：从交互与数据到真实部署和 VLA 后训练</h3><p>梳理具身强化学习的数据来源、学习机制、动作接口、真实部署与 VLA 后训练方法。</p></div>
-        <span aria-hidden="true">↗</span>
-      </a></li>
-      <li><a href="https://notes.chenjinfeng.com/notes/pi-series-technical-analysis.html">
-        <time datetime="2026-10-08">2026-10-08</time>
-        <div><h3>PI 系列技术解读</h3><p>梳理 Physical Intelligence 系列模型如何表示动作、利用记忆和从经验中学习，并追踪策略从训练到真机执行的过程。</p></div>
-        <span aria-hidden="true">↗</span>
-      </a></li>
-      <li><a href="https://notes.chenjinfeng.com/notes/reinforcement-learning-architectures.html">
-        <time datetime="2026-07-23">2026-07-23</time>
-        <div><h3>具身智能中的强化学习架构：从算法、训练系统到工程框架</h3><p>从策略网络和训练数据流讲到机器人部署，比较 skrl、rl_games 和 RSL-RL 各自适合的训练场景。</p></div>
-        <span aria-hidden="true">↗</span>
-      </a></li>
-      <li><a href="https://notes.chenjinfeng.com/notes/pi05-libero-baseline.html">
-        <time datetime="2026-06-10">2026-06-10</time>
-        <div><h3>π0.5 LIBERO 评测复现</h3><p>记录在共享 A800 集群上复现官方权重的命令、评测协议与常见问题。四组任务共运行 2,000 次，平均成功率为 96.60%。</p></div>
-        <span aria-hidden="true">↗</span>
-      </a></li>
-    </ul>
-  </section>
-</main>
-<footer><span>Jinfeng Chen</span><a href="https://notes.chenjinfeng.com/">阅读我的技术博客 ↗</a></footer>
+    <div class="toc-heading"><span>CONTENTS / 目录</span><button class="theme-toggle" type="button" aria-label="切换到深色模式" aria-pressed="false" title="切换到深色模式"><svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div>
+    <nav class="navigation" aria-label="主导航">
+      <a href="#about" aria-current="location"><span class="nav-index">00</span>关于我<span class="nav-en">About</span></a>
+      <a href="#research"><span class="nav-index">01</span>学术成果<span class="nav-en">Publications</span></a>
+      <a href="#projects"><span class="nav-index">02</span>精选项目<span class="nav-en">Projects</span></a>
+      <a href="#blog"><span class="nav-index">03</span>博客文章<span class="nav-en">Writing</span></a>
+    </nav>
+    <div class="sidebar-contact">
+      <p class="sidebar-label">ELSEWHERE / 其他平台</p>
+      <a href="https://github.com/Jinfeng50">GitHub <span>↗</span></a>
+      <a href="https://scholar.google.com/citations?user=yyM7Y9EAAAAJ">Google Scholar <span>↗</span></a>
+      <a href="https://notes.chenjinfeng.com/">技术博客 <span>↗</span></a>
+      <a href="https://gitee.com/sh-shqi">Gitee <span>↗</span></a>
+      <a href="https://www.zhihu.com/people/yanzongs">知乎 <span>↗</span></a>
+      <a href="https://space.bilibili.com/38971010">哔哩哔哩 <span>↗</span></a>
+      <p class="sidebar-note">机器人学习 · 多传感器感知</p>
+    </div>
+  </aside>
+  <div class="page" id="top">
+    <main id="main" tabindex="-1">
+      <section class="about" id="about" aria-labelledby="name">
+        <div class="content-header">
+          <p class="eyebrow">ROBOT LEARNING &amp; EMBODIED INTELLIGENCE</p>
+          <h1 id="name">Jinfeng Chen</h1>
+          <p class="headline">机器人学习与具身智能 <span>/</span> 电子科技大学</p>
+        </div>
+        <div class="about-copy">
+          <h2>关于我 <span class="section-subtitle" lang="en">About me</span></h2>
+          <p>我来自中国，目前就读于<strong>电子科技大学信息与通信工程学院</strong>。我的研究关注多传感器感知与机器人学习，从融合相机和激光雷达数据做三维检测，到在仿真和真实机械臂上评测操作策略。</p>
+          <p>我把实验复现的步骤和遇到的问题写进<a href="https://notes.chenjinfeng.com/">技术博客</a>，也参与编写 <a href="#xbotics">Xbotics 具身智能手册</a>。平时用 Python、Linux 和 Docker 做实验，也使用 Java 和 Bash。</p>
+          <ul class="research-interests" aria-label="研究方向">
+            <li>机器人学习与操作</li><li>视觉语言动作模型</li><li>多传感器融合感知</li>
+          </ul>
+        </div>
+      </section>
+<section aria-labelledby="research-title" class="content-section" id="research"><div class="section-head"><h2 id="research-title"><span aria-hidden="true" class="section-index">01</span>学术成果<span class="section-subtitle" lang="en">Publications</span></h2><a class="section-link" href="https://scholar.google.com/citations?user=yyM7Y9EAAAAJ">Google Scholar ↗</a></div>
+
+<article class="entry paper"><div class="entry-head"><small class="entry-label">Findings of EMNLP · 2026</small><h3><a href="https://aclanthology.org/2026.findings-emnlp.1125/">AeroVerifier: A Typed Spatial Verifier for Frozen Vision-Language Models in Aerial Visual Question Answering</a></h3></div><div class="entry-body"><figure class="entry-media"><a href="assets/aeroverifier-fig1.png"><img alt="AeroVerifier 主架构，从航拍问题到程序执行和反馈修正，点击查看原图" decoding="async" loading="lazy" src="assets/aeroverifier-fig1.png"/></a><figcaption><span>图 1 · AeroVerifier 主架构</span><a href="https://aclanthology.org/2026.findings-emnlp.1125.pdf#page=2">正文第 2 页 ↗</a></figcaption></figure><div class="entry-copy">
+<p class="authors"><strong>Jinfeng Chen</strong>, Mengfan Yang, Jianyu Zhu, Zhicheng Zhou, Jing Liang</p>
+<p>把航拍空间问题编译成带类型的程序，在物体级三维证据上执行，再把答案和逐阶段诊断反馈给视觉语言模型。</p><p class="links"><a href="https://aclanthology.org/2026.findings-emnlp.1125/">论文全文 ↗</a></p></div></div></article>
+<article class="entry paper"><div class="entry-head"><small class="entry-label">IEEE IGARSS · 2026</small><h3><a href="https://doi.org/10.1109/igarss60577.2026.11730526">RASAV: Reliability-Aware SAR-AIS Verification for Dark Ship Detection</a></h3></div><div class="entry-body"><figure class="entry-media"><a href="assets/rasav-fig2.png"><img alt="从雷达候选、可靠性校准到 AIS 核验" decoding="async" loading="lazy" src="assets/rasav-fig2.png"/></a>
+<figcaption>图 2 · RASAV 三层核验框架 · 正文第 2 页</figcaption></figure><div class="entry-copy"><p class="authors"><strong>Jinfeng Chen</strong>, Zhicheng Zhou, Tianye Yu, Jing Liang</p>
+<p>雷达图像里的海杂波可能被误判为船只。RASAV 为检测结果估计可靠性，再与船舶自动识别系统（AIS）记录核对，帮助审核人员优先检查可靠且没有匹配记录的候选。</p><p class="links"><a href="https://doi.org/10.1109/igarss60577.2026.11730526">论文全文 ↗</a></p></div></div></article>
+<article class="entry paper"><div class="entry-head"><small class="entry-label">Pattern Recognition · 2026</small><h3><a href="https://doi.org/10.1016/j.patcog.2026.113707">DGNNF: Dynamic Graph Neural Network Fusion for 3D object detection</a></h3></div><div class="entry-body"><figure class="entry-media"><a href="assets/dgnnf-fig1.png"><img alt="图关系、特征融合与三维检测框" decoding="async" loading="lazy" src="assets/dgnnf-fig1.png"/></a>
+<figcaption>图 1 · DGNNF 图像与点云融合框架 · 作者稿第 8 页</figcaption></figure><div class="entry-copy"><p class="authors">Zhicheng Zhou, Tianye Yu, <strong>Jinfeng Chen</strong>, Jing Liang</p>
+<p>DGNNF 从图像中的二维检测框划定激光点云的三维候选区域，再结合物体类别与几何信息为点分配权重。动态图网络利用这些点及其邻域关系估计三维检测框。</p><p class="links"><a href="https://doi.org/10.1016/j.patcog.2026.113707">论文全文 ↗</a></p></div></div></article>
+<article class="entry paper"><div class="entry-head"><small class="entry-label">International Conference on Artificial Intelligence and Smart Life · 2026</small><h3><a href="https://doi.org/10.1145/3848774.3848804">AW-PMBM: An Awareness-Driven PMBM Filter for Multi-Target Tracking in Intelligent Transportation</a></h3></div><div class="entry-body"><figure class="entry-media"><a href="assets/aw-pmbm-fig1.png"><img alt="AW-PMBM 的观测输入、运动感知轨迹起始、数据关联与滤波更新" decoding="async" loading="lazy" src="assets/aw-pmbm-fig1.png"/></a>
+<figcaption>图 1 · AW-PMBM 滤波框架 · 正文第 1 页</figcaption></figure><div class="entry-copy"><p class="authors">Tianye Yu, Zhicheng Zhou, <strong>Jinfeng Chen</strong>, Jing Liang</p>
+<p>车辆被遮挡时，跟踪器容易丢失已有轨迹。AW-PMBM 利用预测运动轨迹保留目标假设，并按观测关联的歧义程度调整计算量。论文在 KITTI 城市交通序列上评估了轨迹连续性。</p><p class="links"><a href="https://doi.org/10.1145/3848774.3848804">论文全文 ↗</a></p></div></div></article>
+<article class="entry paper" id="hgta"><div class="entry-head"><small class="entry-label">IEEE GLOBECOM · 2026 · 已录用</small><h3>HGTA: Hybrid Graph-Temporal Architecture for Trajectory Association in IoT Sensor Networks</h3></div><div class="entry-body"><figure class="entry-media"><a href="assets/hgta-fig1.png"><img alt="HGTA 的多尺度时序编码、传感器来源编码、跨传感器图注意力及轨迹关联预测" decoding="async" loading="lazy" src="assets/hgta-fig1.png"/></a>
+<figcaption>图 1 · HGTA 跨传感器轨迹关联架构 · 正文第 2 页</figcaption></figure><div class="entry-copy">
+
+<p class="authors">Zhicheng Zhou, Tianye Yu, <strong>Jinfeng Chen</strong>, Jing Liang</p>
+<p>不同传感器的采样频率和测量偏差各异，同一物体可能留下形态不同的轨迹。HGTA 提取每段轨迹的短时动作和整体趋势，再通过跨传感器图注意力比较运动特征，估计两段轨迹来自同一物体的概率。</p></div></div></article>
+</section>
+<section aria-labelledby="projects-title" class="content-section" id="projects"><div class="section-head"><h2 id="projects-title"><span aria-hidden="true" class="section-index">02</span>精选项目<span class="section-subtitle" lang="en">Selected projects</span></h2></div>
+
+<article class="entry project" id="mahjongbot"><div class="entry-head"><small class="entry-label">Xbotics · 麻将机器人</small><h3>MahjongBot</h3></div><div class="entry-body"><video aria-label="MahjongBot 机械臂出牌实拍，无声演示" class="project-window mahjong-demo entry-media" controls="" playsinline="" poster="assets/mahjongbot-demo.jpg" preload="none" src="assets/mahjongbot-demo.mp4"></video><div class="entry-copy">
+
+
+<p>我和 Xbotics 团队做了 MahjongBot。它用摄像头识别手牌、定位每张牌，再通过路径规划控制机械臂，把选中的牌打出去。玩家也可以在网页上看牌、远程出牌。</p>
+<p>我们为机器人接入了语音识别和百度搭子智能体。玩家可以用语音交互，让搭子分析手牌、决定出哪张牌，再由机械臂执行。我们在成都百度搭子开放日现场展示了这套系统。</p>
+</div></div></article>
+<article class="entry project"><div class="entry-head"><small class="entry-label">真机强化学习</small><h3>SO-101 Dual</h3></div><div class="entry-body"><figure class="entry-media"><div class="project-window frames"><div><img alt="双臂操作第 6 秒" decoding="async" loading="lazy" src="assets/arm-06.jpg"/><time>00:06</time></div><div><img alt="双臂操作第 24 秒" decoding="async" loading="lazy" src="assets/arm-24.jpg"/><time>00:24</time></div><div><img alt="双臂操作第 42 秒" decoding="async" loading="lazy" src="assets/arm-42.jpg"/><time>00:42</time></div></div><figcaption>同一次成功操作中的三个时刻</figcaption></figure><div class="entry-copy">
+<p>在双臂平台上适配 RL Token。从遥操作采集示范开始，用 π0.5 做监督微调，再接入真机在线强化学习。</p>
+<p class="links"><a href="https://github.com/Jinfeng50/rlt_so101_dual">训练流程 ↗</a> · <a href="https://github.com/user-attachments/assets/4be130b2-9381-404e-81cc-ce5aa3d7d9ee">对照失败录像 ↗</a></p></div></div></article>
+<article class="entry project"><div class="entry-head"><small class="entry-label">多机器人决策</small><h3>MotrixArena S2</h3></div><div class="entry-body"><figure class="entry-media">
+<img alt="MotrixArena S2 赛事插画，三名机器人在球门之间带球推进" class="project-window" decoding="async" height="92" loading="lazy" src="assets/motrixarena-s2.webp" width="448"/>
+<figcaption><a href="https://competition.d-robotics.cc/competition-zone/s2-football">MotrixArena S2 赛事宣传图 · 地瓜机器人 ↗</a></figcaption>
+</figure><div class="entry-copy">
+<p>为 3 对 3 仿真足球赛编写团队策略。前锋追球推进，支援队员配合，守门员保护球门。决策端通过 ZeroMQ 将速度指令传给仿真器。</p>
+<p class="links"><a href="https://github.com/Jinfeng50/MotrixArenaS2-soccer">决策代码与步态模型 ↗</a></p></div></div></article>
+<article class="entry project" id="xbotics"><div class="entry-head"><small class="entry-label">社区共创 · 21 讲实践课程</small><h3>Xbotics 具身智能手册</h3></div><div class="entry-body"><figure class="entry-media">
+<a class="project-window" href="assets/xbotics-sensor-frames.webp"><img alt="机械臂面向桌上的蓝色方块，图中标出了机体、相机和末端执行器各自的坐标系" decoding="async" height="252" loading="lazy" src="assets/xbotics-sensor-frames.webp" width="378"/></a>
+<figcaption>第 4 讲 · 图 4-10　机器人上的传感器坐标系</figcaption>
+</figure><div class="entry-copy">
+<p>我为 Xbotics 具身智能手册撰写了第 4 讲《传感器与感知基础》。我用机械臂抓取桌上物体的例子，讲解怎样用深度图求出目标的三维位置，再通过手眼标定，把相机看到的位置换算到机器人坐标系中。</p>
+<p class="links"><a href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-Embodied-AI-Handbook/blob/HEAD/docs/part1-system-basics/04-sensors-coordinates.md">读第 4 讲 ↗</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Xbotics-Embodied-AI-Handbook">完整手册 ↗</a></p></div></div></article>
+<article class="entry project"><div class="entry-head"><small class="entry-label">视觉语言动作模型评测</small><h3>π0.5 × LIBERO</h3></div><div class="entry-body"><video aria-label="黑碗放置仿真录像" class="project-window entry-media" controls="" playsinline="" poster="assets/libero.jpg" preload="none" src="assets/libero.mp4"></video><div class="entry-copy">
+<p>让机械臂按指令把木柜上的黑碗放到盘子上。项目录像展示一次成功操作，表中汇总四个任务集各 500 次试验的成功率。</p>
+<p class="links"><a href="https://github.com/Jinfeng50/openpi-libero-reproduction/blob/main/docs/results.md">完整评测记录 ↗</a></p>
+
+<details class="evaluation"><summary>查看 LIBERO 评测数据</summary><table><caption>LIBERO 成功率</caption><thead><tr><th>任务集</th><th>官方权重</th><th>全量微调</th></tr></thead><tbody><tr><th>Spatial</th><td>98.2%</td><td>98.4%</td></tr><tr><th>Object</th><td>98.8%</td><td>98.4%</td></tr><tr><th>Goal</th><td>96.8%</td><td>96.8%</td></tr><tr><th>LIBERO-10</th><td>92.6%</td><td>91.8%</td></tr><tr><th>平均</th><td>96.60%</td><td>96.35%</td></tr></tbody></table></details></div></div></article>
+</section>
+<section aria-labelledby="blog-title" class="content-section" id="blog"><div class="section-head"><h2 id="blog-title"><span aria-hidden="true" class="section-index">03</span>博客文章<span class="section-subtitle" lang="en">Writing</span></h2><a class="section-link" href="https://notes.chenjinfeng.com/">全部文章 ↗</a></div>
+
+<ul class="posts">
+<li><a href="https://notes.chenjinfeng.com/notes/embodied-models-generalization-overfitting.html">
+<time datetime="2026-11-27">2026-11-27</time>
+<div><h3>训练误差很低，机器人为什么还是会失败？具身模型与语言模型的泛化问题</h3><p>从风险定义、轨迹数据和闭环分布出发，区分过拟合、分布偏移、目标不一致与控制接口问题，并设计能区分这些解释的实验。</p></div>
+<span aria-hidden="true">↗</span>
+</a></li>
+<li><a href="https://notes.chenjinfeng.com/notes/embodied-rl-paradigms.html">
+<time datetime="2026-11-27">2026-11-27</time>
+<div><h3>具身强化学习的技术图谱：从交互与数据到真实部署和 VLA 后训练</h3><p>梳理具身强化学习的数据来源、学习机制、动作接口、真实部署与 VLA 后训练方法。</p></div>
+<span aria-hidden="true">↗</span>
+</a></li>
+<li><a href="https://notes.chenjinfeng.com/notes/pi-series-technical-analysis.html">
+<time datetime="2026-10-08">2026-10-08</time>
+<div><h3>PI 系列技术解读</h3><p>梳理 Physical Intelligence 系列模型如何表示动作、利用记忆和从经验中学习，并追踪策略从训练到真机执行的过程。</p></div>
+<span aria-hidden="true">↗</span>
+</a></li>
+<li><a href="https://notes.chenjinfeng.com/notes/reinforcement-learning-architectures.html">
+<time datetime="2026-07-23">2026-07-23</time>
+<div><h3>具身智能中的强化学习架构：从算法、训练系统到工程框架</h3><p>从策略网络和训练数据流讲到机器人部署，比较 skrl、rl_games 和 RSL-RL 各自适合的训练场景。</p></div>
+<span aria-hidden="true">↗</span>
+</a></li>
+<li><a href="https://notes.chenjinfeng.com/notes/pi05-libero-baseline.html">
+<time datetime="2026-06-10">2026-06-10</time>
+<div><h3>π0.5 LIBERO 评测复现</h3><p>记录在共享 A800 集群上复现官方权重的命令、评测协议与常见问题。四组任务共运行 2,000 次，平均成功率为 96.60%。</p></div>
+<span aria-hidden="true">↗</span>
+</a></li>
+</ul>
+</section>
+    </main>
+    <footer><span>Jinfeng Chen <span class="footer-separator">/</span> 机器人学习与实验</span><a href="#top">回到顶部 ↑</a></footer>
+  </div>
 </body>
 </html>

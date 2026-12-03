@@ -1,0 +1,102 @@
+(() => {
+  document.documentElement.classList.add('js');
+
+  const themeButton = document.querySelector('.theme-toggle');
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  let manualTheme = false;
+  try { manualTheme = ['light', 'dark'].includes(localStorage.getItem('jinfeng-theme')); } catch (_) {}
+
+  function applyTheme(theme) {
+    const dark = theme === 'dark';
+    document.documentElement.dataset.theme = theme;
+    const label = dark ? '切换到浅色模式' : '切换到深色模式';
+    themeButton.setAttribute('aria-label', label);
+    themeButton.setAttribute('title', label);
+    themeButton.setAttribute('aria-pressed', String(dark));
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#0e1720' : '#ffffff';
+  }
+  applyTheme(document.documentElement.dataset.theme);
+  themeButton.addEventListener('click', () => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    manualTheme = true;
+    applyTheme(theme);
+    try { localStorage.setItem('jinfeng-theme', theme); } catch (_) {}
+  });
+  systemTheme.addEventListener('change', event => {
+    if (!manualTheme) applyTheme(event.matches ? 'dark' : 'light');
+  });
+
+  const sidebar = document.querySelector('.sidebar');
+  const menuButton = document.querySelector('.menu-toggle');
+  const backdrop = document.querySelector('.drawer-backdrop');
+  const mobile = matchMedia('(max-width: 768px)');
+  const main = document.querySelector('.page');
+  let menuOpen = false;
+
+  function setMenu(open, restoreFocus = false) {
+    menuOpen = open;
+    sidebar.classList.toggle('is-open', open);
+    document.body.classList.toggle('menu-open', open);
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? '关闭导航' : '打开导航');
+    backdrop.hidden = !open;
+    sidebar.inert = mobile.matches && !open;
+    main.inert = mobile.matches && open;
+    if (restoreFocus) menuButton.focus();
+  }
+  setMenu(false);
+  menuButton.addEventListener('click', () => setMenu(!menuOpen));
+  backdrop.addEventListener('click', () => setMenu(false, true));
+  mobile.addEventListener('change', () => setMenu(false));
+  document.addEventListener('keydown', event => {
+    if (!menuOpen) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setMenu(false, true);
+    }
+    if (event.key === 'Tab') {
+      const focusable = [menuButton, ...sidebar.querySelectorAll('a[href], button')]
+        .filter(element => element.getClientRects().length > 0);
+      const current = focusable.indexOf(document.activeElement);
+      const next = event.shiftKey ? (current - 1 + focusable.length) % focusable.length : (current + 1) % focusable.length;
+      event.preventDefault();
+      focusable[next].focus();
+    }
+  });
+  sidebar.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', () => {
+      if (mobile.matches) {
+        setMenu(false);
+        const target = document.querySelector(link.getAttribute('href'));
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+    });
+  });
+
+  const navLinks = [...document.querySelectorAll('.navigation a')];
+  const sections = navLinks.map(link => document.querySelector(link.getAttribute('href')));
+  let scheduled = false;
+  function updateActiveSection() {
+    const threshold = mobile.matches ? 130 : 100;
+    let active = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= threshold) active = section;
+    }
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) active = sections.at(-1);
+    navLinks.forEach(link => {
+      if (link.hash === `#${active.id}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    scheduled = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(updateActiveSection);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', updateActiveSection);
+  window.addEventListener('load', updateActiveSection);
+  updateActiveSection();
+})();

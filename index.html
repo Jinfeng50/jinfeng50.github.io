@@ -91,6 +91,51 @@
 </section>
 <section aria-labelledby="projects-title" class="content-section" id="projects"><div class="section-head"><h2 id="projects-title"><span aria-hidden="true" class="section-index">02</span>精选项目<span class="section-subtitle" lang="en">Selected projects</span></h2></div>
 
+<article class="entry project" id="aerorefinecity">
+  <div class="entry-head">
+    <small class="entry-label">研电赛 · 无人机空间智能</small>
+    <h3>AeroRefineCity：无人机空间问答与导航</h3>
+  </div>
+  <div class="entry-body">
+    <figure class="entry-media">
+      <a class="project-window" href="assets/aerorefinecity-qa.webp"><img src="assets/aerorefinecity-qa.webp" width="867" height="370" loading="lazy" decoding="async" alt="AeroRefineCity 的距离与前后关系问答案例，通过三维证据核验修正视觉语言模型的回答，点击查看大图"></a>
+      <figcaption>空间问答示例 · 三维证据核验与答案修正</figcaption>
+    </figure>
+    <div class="entry-copy">
+      <p>我参与了 AeroRefineCity 的开发。面向无人机俯视场景，系统将自然语言问题转换为空间程序，检索目标的 RGB、深度和点云证据，再执行几何核验，修正视觉语言模型在距离、方向和对象关系上的判断。</p>
+      <p>项目包含空间问答和城市仿真导航两条流程。问答部分提供逐阶段的网页演示；导航部分融合多视角 RGB 与深度信息生成动作，并通过行为约束减少原地盘旋、振荡和重复动作。</p>
+      <p class="links"><a href="assets/aerorefinecity-architecture.webp">系统架构 ↗</a> · <a href="https://aclanthology.org/2026.findings-emnlp.1125/">相关论文：AeroVerifier ↗</a></p>
+    </div>
+  </div>
+</article>
+<article class="entry project" id="bank-document-classification">
+  <div class="entry-head">
+    <small class="entry-label">中国研究生金融科技创新大赛 · 2025 · 三等奖</small>
+    <h3>银行票据智能分类系统</h3>
+  </div>
+  <div class="entry-body">
+    <figure class="entry-media">
+      <a class="project-window" href="assets/bank-document-architecture.webp"><img src="assets/bank-document-architecture.webp" width="804" height="327" loading="lazy" decoding="async" alt="银行票据分类系统架构：OCR 与版面解析、动态提示词、教师与学生模型及标准化分类输出，点击查看大图"></a>
+      <figcaption>结构化先验与多模态蒸馏 · 竞赛技术报告系统图</figcaption>
+    </figure>
+    <div class="entry-copy">
+      <p>我参与的团队项目，面向银行票据与证件影像分类。系统用 PP-StructureV3 提取文字、表格和印章等版面线索，结合动态提示词，让 Qwen2.5-VL 教师模型与 InternVL2 学生模型处理不同难度的样本，并通过蒸馏提升学生模型的分类能力。</p>
+      <p>项目获第四届中国研究生金融科技创新大赛三等奖。团队技术报告记录：在 458 张测试图像上，蒸馏后的学生模型正确分类 449 张，准确率为 98.03%，高于蒸馏前的 84.72%。</p>
+      <details class="evaluation">
+        <summary>查看分类评测数据</summary>
+        <table>
+          <caption>竞赛技术报告 · 458 张测试图像</caption>
+          <thead><tr><th scope="col">模型</th><th scope="col">正确 / 总数</th><th scope="col">准确率</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">教师 Qwen2.5-VL-3B</th><td>458 / 458</td><td>100.00%</td></tr>
+            <tr><th scope="row">学生 InternVL2-2B（蒸馏前）</th><td>388 / 458</td><td>84.72%</td></tr>
+            <tr><th scope="row">学生 InternVL2-2B（蒸馏后）</th><td>449 / 458</td><td>98.03%</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </div>
+  </div>
+</article>
 <article class="entry project" id="mahjongbot"><div class="entry-head"><small class="entry-label">Xbotics · 麻将机器人</small><h3>MahjongBot</h3></div><div class="entry-body"><video aria-label="MahjongBot 机械臂出牌实拍，无声演示" class="project-window mahjong-demo entry-media" controls="" playsinline="" poster="assets/mahjongbot-demo.jpg" preload="none" src="assets/mahjongbot-demo.mp4"></video><div class="entry-copy">
 
 

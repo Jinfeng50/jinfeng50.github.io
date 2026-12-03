@@ -243,5 +243,12 @@ window.homeTranslations = {
   "机械臂面向桌上的蓝色方块，图中标出了机体、相机和末端执行器各自的坐标系": "A robot arm facing a blue block, showing robot-base, camera, and end-effector coordinate frames",
   "黑碗放置仿真录像": "Simulated black-bowl placement video",
   "。": ".",
-  "。我": "I"
+  "。我": "I",
+  "机器人逆运动学：多解、冗余、奇异位形与 QP 求解": "Robot inverse kinematics: Multiple solutions, redundancy, singularities, and QP solvers",
+  "从七自由度机械臂的小目标、大关节运动出发，用二连杆算例解释 IK 多解、零空间与奇异，再把一轮带关节约束的运动求解写成 QP。": "Starting with large joint motions caused by small target changes on a seven-DOF arm, a two-link example explains multiple IK solutions, null spaces, and singularities, followed by a joint-constrained motion step formulated as a quadratic program.",
+  "从看懂到做到：原子动作、VLM、VLA 与机器人的感知—规划—控制": "From understanding to acting: Atomic actions, VLMs, VLAs, and robot perception, planning, and control",
+  "从把红杯子放进托盘的假设案例出发，区分模型类别、系统功能与动作接口，解释三种机器人架构如何执行、观察和恢复。": "Using a hypothetical task of placing a red cup in a tray, this article separates model families, system functions, and action interfaces to explain how three robot architectures execute, observe, and recover.",
+  "梳理 Physical Intelligence 系列工作的模型架构、训练方法、记忆机制、强化学习与动作执行。": "An overview of model architectures, training methods, memory, reinforcement learning, and action execution across the Physical Intelligence model family.",
+  "系统梳理具身智能项目中的强化学习算法架构、训练架构、策略网络、数据流、分层决策与部署方式，并比较 skrl、rl_games、RSL-RL 等常用训练框架的优缺点和适用场景。": "A review of RL algorithms, training architectures, policy networks, data flow, hierarchical decisions, and deployment in embodied AI, comparing the strengths, limitations, and use cases of skrl, rl_games, and RSL-RL.",
+  "在共享 8×A800-80GB 集群上复现 openpi π0.5 官方 LIBERO checkpoint baseline，记录评测协议、命令、结果和踩坑。": "Reproducing the official openpi π0.5 LIBERO checkpoint baseline on a shared cluster of eight A800-80GB GPUs, with evaluation protocols, commands, results, and troubleshooting notes."
 };

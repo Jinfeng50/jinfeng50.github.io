@@ -18,7 +18,7 @@
     })();
   </script>
   <link rel="stylesheet" href="style.css?v=toolbar-i18n-1">
-  <script src="translations.js?v=1" defer></script>
+  <script src="translations.js?v=blog-sync-2" defer></script>
   <script src="script.js?v=default-light-en-1" defer></script>
 </head>
 <body>
@@ -271,29 +271,39 @@
 <section aria-labelledby="blog-title" class="content-section" id="blog"><div class="section-head"><h2 id="blog-title"><span aria-hidden="true" class="section-index">06</span>博客文章<span class="section-subtitle" lang="en">Writing</span></h2><a class="section-link" href="https://notes.chenjinfeng.com/">全部文章 ↗</a></div>
 
 <ul class="posts">
-<li><a href="https://notes.chenjinfeng.com/notes/embodied-models-generalization-overfitting.html">
+<li><a href="https://notes.chenjinfeng.com/notes/robot-ik-nullspace-qp">
+<time datetime="2026-12-03">2026-12-03</time>
+<div><h3>机器人逆运动学：多解、冗余、奇异位形与 QP 求解</h3><p>从七自由度机械臂的小目标、大关节运动出发，用二连杆算例解释 IK 多解、零空间与奇异，再把一轮带关节约束的运动求解写成 QP。</p></div>
+<span aria-hidden="true">↗</span>
+</a></li>
+<li><a href="https://notes.chenjinfeng.com/notes/robot-actions-vlm-vla-perception-planning-control">
+<time datetime="2026-11-28">2026-11-28</time>
+<div><h3>从看懂到做到：原子动作、VLM、VLA 与机器人的感知—规划—控制</h3><p>从把红杯子放进托盘的假设案例出发，区分模型类别、系统功能与动作接口，解释三种机器人架构如何执行、观察和恢复。</p></div>
+<span aria-hidden="true">↗</span>
+</a></li>
+<li><a href="https://notes.chenjinfeng.com/notes/embodied-models-generalization-overfitting">
 <time datetime="2026-11-27">2026-11-27</time>
 <div><h3>训练误差很低，机器人为什么还是会失败？具身模型与语言模型的泛化问题</h3><p>从风险定义、轨迹数据和闭环分布出发，区分过拟合、分布偏移、目标不一致与控制接口问题，并设计能区分这些解释的实验。</p></div>
 <span aria-hidden="true">↗</span>
 </a></li>
-<li><a href="https://notes.chenjinfeng.com/notes/embodied-rl-paradigms.html">
+<li><a href="https://notes.chenjinfeng.com/notes/embodied-rl-paradigms">
 <time datetime="2026-11-27">2026-11-27</time>
 <div><h3>具身强化学习的技术图谱：从交互与数据到真实部署和 VLA 后训练</h3><p>梳理具身强化学习的数据来源、学习机制、动作接口、真实部署与 VLA 后训练方法。</p></div>
 <span aria-hidden="true">↗</span>
 </a></li>
-<li><a href="https://notes.chenjinfeng.com/notes/pi-series-technical-analysis.html">
+<li><a href="https://notes.chenjinfeng.com/notes/pi-series-technical-analysis">
 <time datetime="2026-10-08">2026-10-08</time>
-<div><h3>PI 系列技术解读</h3><p>梳理 Physical Intelligence 系列模型如何表示动作、利用记忆和从经验中学习，并追踪策略从训练到真机执行的过程。</p></div>
+<div><h3>PI 系列技术解读</h3><p>梳理 Physical Intelligence 系列工作的模型架构、训练方法、记忆机制、强化学习与动作执行。</p></div>
 <span aria-hidden="true">↗</span>
 </a></li>
-<li><a href="https://notes.chenjinfeng.com/notes/reinforcement-learning-architectures.html">
+<li><a href="https://notes.chenjinfeng.com/notes/reinforcement-learning-architectures">
 <time datetime="2026-07-23">2026-07-23</time>
-<div><h3>具身智能中的强化学习架构：从算法、训练系统到工程框架</h3><p>从策略网络和训练数据流讲到机器人部署，比较 skrl、rl_games 和 RSL-RL 各自适合的训练场景。</p></div>
+<div><h3>具身智能中的强化学习架构：从算法、训练系统到工程框架</h3><p>系统梳理具身智能项目中的强化学习算法架构、训练架构、策略网络、数据流、分层决策与部署方式，并比较 skrl、rl_games、RSL-RL 等常用训练框架的优缺点和适用场景。</p></div>
 <span aria-hidden="true">↗</span>
 </a></li>
-<li><a href="https://notes.chenjinfeng.com/notes/pi05-libero-baseline.html">
+<li><a href="https://notes.chenjinfeng.com/notes/pi05-libero-baseline">
 <time datetime="2026-06-10">2026-06-10</time>
-<div><h3>π0.5 LIBERO 评测复现</h3><p>记录在共享 A800 集群上复现官方权重的命令、评测协议与常见问题。四组任务共运行 2,000 次，平均成功率为 96.60%。</p></div>
+<div><h3>π0.5 LIBERO 评测复现</h3><p>在共享 8×A800-80GB 集群上复现 openpi π0.5 官方 LIBERO checkpoint baseline，记录评测协议、命令、结果和踩坑。</p></div>
 <span aria-hidden="true">↗</span>
 </a></li>
 </ul>

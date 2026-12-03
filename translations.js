@@ -292,5 +292,17 @@ window.homeTranslations = {
   "▶ 播放演示": "▶ Watch demo",
   "查看详情": "View details",
   "银行票据分类系统架构": "Bank document classification architecture",
-  "MotrixArena S2 赛事宣传图": "MotrixArena S2 promotional illustration"
+  "MotrixArena S2 赛事宣传图": "MotrixArena S2 promotional illustration",
+  "攻读硕士，本科毕业于武汉理工大学，现为行知具身工作室主要成员。": ". I received my bachelor's degree from Wuhan University of Technology and am a core member of Xingzhi Embodied AI Studio.",
+  "我的研究聚焦于：": "My research focuses on:",
+  "机器人学习：": "Robot learning: ",
+  "模仿学习、视觉语言动作模型（VLA）与真机强化学习。": "Imitation learning, vision-language-action (VLA) models, and real-world reinforcement learning.",
+  "空间推理：": "Spatial reasoning: ",
+  "视觉语言模型的三维理解与几何核验。": "3D understanding and geometric verification for vision-language models.",
+  "多模态感知：": "Multimodal perception: ",
+  "图像与点云融合、三维检测及跨传感器关联。": "Image–point-cloud fusion, 3D detection, and cross-sensor association.",
+  "以第一作者发表": "I am the first author of ",
+  "，获研究生国家奖学金。参与": ", and a recipient of the National Scholarship for Graduate Students. I contribute to the ",
+  "编写与开源项目共创。": " and collaborative open-source projects.",
+  "欢迎交流机器人学习与具身智能：": "Feel free to reach out about robot learning and embodied AI: "
 };

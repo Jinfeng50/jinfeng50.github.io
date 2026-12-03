@@ -4,9 +4,6 @@
   const translate = text => language === 'en' ? (window.homeTranslations?.[text] ?? text) : text;
 
   const themeButton = document.querySelector('.theme-toggle');
-  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-  let manualTheme = false;
-  try { manualTheme = ['light', 'dark'].includes(localStorage.getItem('jinfeng-theme')); } catch (_) {}
 
   function applyTheme(theme) {
     const dark = theme === 'dark';
@@ -20,12 +17,8 @@
   applyTheme(document.documentElement.dataset.theme);
   themeButton.addEventListener('click', () => {
     const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    manualTheme = true;
     applyTheme(theme);
     try { localStorage.setItem('jinfeng-theme', theme); } catch (_) {}
-  });
-  systemTheme.addEventListener('change', event => {
-    if (!manualTheme) applyTheme(event.matches ? 'dark' : 'light');
   });
 
   const sidebar = document.querySelector('.sidebar');
@@ -123,7 +116,7 @@
   });
   const languageButton = document.querySelector('.language-toggle');
   function applyLanguage(nextLanguage) {
-    language = nextLanguage === 'en' ? 'en' : 'zh-CN';
+    language = nextLanguage === 'zh-CN' ? 'zh-CN' : 'en';
     document.documentElement.lang = language;
     textEntries.forEach(({ node, original, english }) => { node.nodeValue = language === 'en' ? english : original; });
     attributeEntries.forEach(({ element, attribute, original, english }) => {

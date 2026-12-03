@@ -12,14 +12,14 @@
     (() => {
       let theme;
       try { theme = localStorage.getItem('jinfeng-theme'); } catch (_) {}
-      if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (theme !== 'light' && theme !== 'dark') theme = 'light';
       document.documentElement.dataset.theme = theme;
       document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0e1720' : '#ffffff';
     })();
   </script>
   <link rel="stylesheet" href="style.css?v=toolbar-i18n-1">
   <script src="translations.js?v=1" defer></script>
-  <script src="script.js?v=toolbar-i18n-1" defer></script>
+  <script src="script.js?v=default-light-en-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>

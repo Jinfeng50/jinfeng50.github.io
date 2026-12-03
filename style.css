@@ -82,9 +82,10 @@ h2 { font-size: 21px; line-height: 1.5; font-weight: 500; letter-spacing: -.3px;
 .section-subtitle { display: inline-block; margin-left: 13px; font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
 .about-copy p + p { margin-top: 13px; }
 .about-copy strong { font-weight: 500; color: var(--ink); }
-.research-interests { display: flex; flex-wrap: wrap; gap: 8px 23px; list-style: none; padding: 0; margin: 22px 0 0; color: var(--muted); font-size: 12px; }
-.research-interests li { display: flex; align-items: center; gap: 9px; }
-.research-interests li::before { content: ''; width: 4px; height: 4px; background: var(--accent); border-radius: 50%; }
+.research-interests { padding-left: 20px; margin: 14px 0 18px; }
+.research-interests li { padding-left: 3px; }
+.research-interests li + li { margin-top: 9px; }
+.research-interests li::marker { color: var(--accent); }
 .content-section { margin-top: 40px; padding-top: 27px; border-top: 1px solid var(--line); }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
 .section-head h2 { display: flex; align-items: baseline; flex-wrap: wrap; }
@@ -99,6 +100,7 @@ h3 a:hover { color: var(--accent); }
 .entry-body { display: grid; grid-template-columns: 280px minmax(0, 1fr); align-items: start; gap: 24px; margin-top: 17px; }
 .entry-copy { min-width: 0; color: var(--body); font-size: 13px; line-height: 1.8; }
 .entry-copy p + p { margin-top: 11px; }
+.entry-copy strong { color: var(--ink); font-weight: 600; }
 .authors { color: var(--muted); font-size: 12px; }
 .authors strong { color: var(--ink); font-weight: 600; }
 .entry-media { width: 100%; min-width: 0; }
@@ -204,7 +206,7 @@ footer { display: flex; justify-content: space-between; gap: 16px; padding: 24px
   .content-header { padding-bottom: 23px; }
   .about-copy { padding-top: 23px; }
   h2 { font-size: 20px; }
-  .research-interests { gap: 8px 16px; font-size: 11px; margin-top: 20px; }
+  .research-interests { margin-top: 12px; }
   .content-section { margin-top: 30px; padding-top: 23px; }
   .section-head { gap: 8px; margin-bottom: 17px; }
   .section-subtitle { font-size: 10px; margin-left: 9px; }

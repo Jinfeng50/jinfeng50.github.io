@@ -1,6 +1,6 @@
 // English copy keyed by the original Chinese text. Links, figures, and numbers remain in index.html.
 window.homeTranslations = {
-  "Jinfeng Chen · 机器人学习与具身智能": "Jinfeng Chen · Robot Learning & Embodied Intelligence",
+  "Jinfeng Chen | 机器人学习与具身智能": "Jinfeng Chen | Robot Learning & Embodied Intelligence",
   "跳到正文": "Skip to content",
   "电子科技大学 · UESTC": "University of Electronic Science and Technology of China · UESTC",
   "CONTENTS / 目录": "CONTENTS",

@@ -122,8 +122,6 @@
     attributeEntries.forEach(({ element, attribute, original, english }) => {
       element.setAttribute(attribute, language === 'en' ? english : original);
     });
-    languageButton.firstElementChild.textContent = language === 'en' ? '中' : 'EN';
-    languageButton.firstElementChild.lang = language === 'en' ? 'zh-CN' : 'en';
     const label = language === 'en' ? '切换到中文' : 'Switch to English';
     languageButton.setAttribute('aria-label', label);
     languageButton.title = label;

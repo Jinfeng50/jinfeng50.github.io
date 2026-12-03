@@ -54,17 +54,14 @@ img, video { display: block; max-width: 100%; }
 .email { display: inline-block; font-size: 11px; color: var(--muted); margin-top: 4px; }
 .toc-heading { display: flex; align-items: center; justify-content: space-between; margin-top: 34px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
 .toc-heading > span, .sidebar-label { color: var(--muted); font-size: 10px; letter-spacing: 1.2px; }
-.theme-toggle { width: 29px; height: 29px; padding: 6px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
-.theme-toggle svg { width: 15px; height: 15px; flex: none; }
 .page-tools { position: fixed; top: 16px; right: var(--gutter); z-index: 21; display: flex; align-items: center; gap: 6px; padding: 5px; border: 1px solid var(--line); border-radius: 24px; background: var(--paper); }
 .tool-button { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 7px; border: 0; border-radius: 50%; background: transparent; color: var(--body); cursor: pointer; font: 600 12px var(--sans); }
 .tool-button:hover { color: var(--accent); background: var(--accent-soft); text-decoration: none; }
-.tool-button svg { width: 19px; height: 19px; }
+.tool-button svg { display: block; width: 20px; height: 20px; flex: none; stroke-linecap: round; stroke-linejoin: round; }
 html[lang="en"] .nav-en, html[lang="en"] .section-subtitle { display: none; }
 html[lang="en"] .affiliation { max-width: 200px; }
-.sun-icon, [data-theme="dark"] .moon-icon { display: none; }
-[data-theme="dark"] .sun-icon { display: block; }
+.tool-button .sun-icon, [data-theme="dark"] .tool-button .moon-icon { display: none; }
+[data-theme="dark"] .tool-button .sun-icon { display: block; }
 .navigation { padding: 12px 0 32px; }
 .navigation a { display: flex; align-items: baseline; gap: 12px; padding: 9px 0; color: var(--muted); font-size: 13px; }
 .navigation a:hover { color: var(--accent); text-decoration: none; }

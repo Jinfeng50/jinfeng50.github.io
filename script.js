@@ -138,5 +138,42 @@
     applyLanguage(language === 'en' ? 'zh-CN' : 'en');
     try { localStorage.setItem('jinfeng-language', language); } catch (_) {}
   });
+
+  const viewer = document.querySelector('.media-viewer');
+  const viewerImage = viewer.querySelector('img');
+  const viewerZoom = viewer.querySelector('.viewer-zoom');
+  let imageTrigger;
+  document.querySelectorAll('.entry-media a[href^="assets/"], a[data-lightbox]').forEach(link => {
+    link.dataset.lightbox = '';
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      imageTrigger = link;
+      const label = link.querySelector('img')?.alt || link.textContent.trim();
+      viewerImage.src = link.href;
+      viewerImage.alt = label;
+      viewer.querySelector('.viewer-title').textContent = label;
+      viewer.querySelector('.viewer-original').href = link.href;
+      viewer.classList.remove('is-zoomed');
+      viewerZoom.textContent = translate('原尺寸');
+      viewerZoom.setAttribute('aria-pressed', 'false');
+      viewer.showModal();
+      document.body.classList.add('viewer-open');
+      viewer.querySelector('.viewer-stage').scrollTo(0, 0);
+      viewer.querySelector('.viewer-close').focus();
+    });
+  });
+  viewerZoom.addEventListener('click', () => {
+    const zoomed = viewer.classList.toggle('is-zoomed');
+    viewerZoom.textContent = translate(zoomed ? '适应窗口' : '原尺寸');
+    viewerZoom.setAttribute('aria-pressed', String(zoomed));
+  });
+  viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+  viewer.addEventListener('close', () => {
+    document.body.classList.remove('viewer-open');
+    viewerImage.removeAttribute('src');
+    imageTrigger?.focus({ preventScroll: true });
+  });
   updateActiveSection();
 })();

@@ -57,6 +57,12 @@ img, video { display: block; max-width: 100%; }
 .theme-toggle { width: 29px; height: 29px; padding: 6px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
 .theme-toggle svg { width: 15px; height: 15px; flex: none; }
+.page-tools { position: fixed; top: 16px; right: var(--gutter); z-index: 21; display: flex; align-items: center; gap: 6px; padding: 5px; border: 1px solid var(--line); border-radius: 24px; background: var(--paper); }
+.tool-button { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 7px; border: 0; border-radius: 50%; background: transparent; color: var(--body); cursor: pointer; font: 600 12px var(--sans); }
+.tool-button:hover { color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+.tool-button svg { width: 19px; height: 19px; }
+html[lang="en"] .nav-en, html[lang="en"] .section-subtitle { display: none; }
+html[lang="en"] .affiliation { max-width: 200px; }
 .sun-icon, [data-theme="dark"] .moon-icon { display: none; }
 [data-theme="dark"] .sun-icon { display: block; }
 .navigation { padding: 12px 0 32px; }
@@ -70,7 +76,7 @@ img, video { display: block; max-width: 100%; }
 .sidebar-contact > a { display: flex; align-items: baseline; justify-content: space-between; padding: 3px 0; color: var(--body); font-size: 12px; }
 .sidebar-contact > a span { color: var(--muted); font-size: 11px; }
 .sidebar-note { margin-top: 20px; font-size: 10px; color: var(--muted); }
-.page { width: calc(100% - var(--gutter) * 2 - var(--sidebar) - var(--gap)); max-width: 964px; margin-left: calc(var(--gutter) + var(--sidebar) + var(--gap)); padding-top: 50px; }
+.page { width: calc(100% - var(--gutter) * 2 - var(--sidebar) - var(--gap)); max-width: 964px; margin-left: calc(var(--gutter) + var(--sidebar) + var(--gap)); padding-top: 84px; }
 main { min-width: 0; }
 .content-header { padding-bottom: 27px; border-bottom: 1px solid var(--line); }
 .eyebrow { color: var(--muted); font: 10px/1.6 var(--mono); letter-spacing: 1.4px; margin-bottom: 12px; }
@@ -185,6 +191,8 @@ footer { display: flex; justify-content: space-between; gap: 16px; padding: 24px
   .mobile-header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 22px; background: var(--paper); border-bottom: 1px solid var(--line); }
   .mobile-brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--ink); }
   .mobile-brand img { border-radius: 50%; }
+  .page-tools { top: 8px; right: 66px; padding: 0; gap: 2px; border: 0; border-radius: 0; }
+  .page-tools .tool-button { width: 40px; height: 44px; border-radius: 8px; }
   .menu-toggle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 40px; height: 40px; padding: 10px; background: none; border: 0; color: var(--ink); cursor: pointer; }
   .menu-toggle span { width: 19px; height: 1px; background: currentColor; transition: transform .2s; }
   .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
@@ -233,12 +241,15 @@ footer { display: flex; justify-content: space-between; gap: 16px; padding: 24px
   .posts time { grid-column: 1 / -1; margin-bottom: 4px; }
   .section-index { margin-right: 9px; }
 }
+@media (max-width: 400px) {
+  .mobile-brand > span { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
 @media print {
-  .sidebar, .mobile-header, .drawer-backdrop, .skip-link, footer { display: none !important; }
+  .sidebar, .mobile-header, .page-tools, .drawer-backdrop, .skip-link, footer { display: none !important; }
   .page { width: 100%; max-width: none; padding: 0; margin: 0; }
   :root[data-theme] { --paper: #fff; --ink: #182833; --body: #384b57; --muted: #657782; --line: #e4ebf0; --accent: #235e88; }
   .entry { break-inside: avoid; }

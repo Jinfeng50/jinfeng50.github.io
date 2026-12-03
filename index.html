@@ -17,8 +17,9 @@
       document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0e1720' : '#ffffff';
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=sidebar-spacing-4">
-  <script src="script.js?v=academic-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=toolbar-i18n-1">
+  <script src="translations.js?v=1" defer></script>
+  <script src="script.js?v=toolbar-i18n-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -26,6 +27,11 @@
     <a class="mobile-brand" href="#top"><img src="assets/avatar.png" width="32" height="32" alt=""><span>Jinfeng Chen</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="打开导航"><span></span><span></span></button>
   </header>
+  <nav class="page-tools" aria-label="页面设置与链接">
+    <button class="theme-toggle tool-button" type="button" aria-label="切换到深色模式" aria-pressed="false" title="切换到深色模式"><svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    <button class="language-toggle tool-button" type="button" aria-label="Switch to English" title="Switch to English"><span lang="en">EN</span></button>
+    <a class="github-link tool-button" href="https://github.com/Jinfeng50" aria-label="访问我的 GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.28-5.15 5.55.4.35.76 1.04.76 2.1v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a>
+  </nav>
   <button class="drawer-backdrop" type="button" aria-label="关闭导航" tabindex="-1" hidden></button>
   <aside class="sidebar" id="sidebar" aria-label="个人信息与导航">
     <div class="identity">
@@ -34,7 +40,7 @@
       <p class="affiliation">电子科技大学 · UESTC</p>
       <a class="email" href="mailto:chjinfeng50@gmail.com">chjinfeng50@gmail.com</a>
     </div>
-    <div class="toc-heading"><span>CONTENTS / 目录</span><button class="theme-toggle" type="button" aria-label="切换到深色模式" aria-pressed="false" title="切换到深色模式"><svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div>
+    <div class="toc-heading"><span>CONTENTS / 目录</span></div>
     <nav class="navigation" aria-label="主导航">
       <a href="#about" aria-current="location"><span class="nav-index">00</span>关于我<span class="nav-en">About</span></a>
       <a href="#experience"><span class="nav-index">01</span>经历<span class="nav-en">Experience</span></a>

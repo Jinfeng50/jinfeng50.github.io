@@ -192,6 +192,8 @@ thead th { color: var(--muted); font-weight: 500; }
 .award-list p, .skill-item p { margin-top: 6px; color: var(--muted); font-size: 12px; line-height: 1.8; }
 .award-project { display: inline-block; margin-top: 7px; font-size: 11px; }
 .skill-item .skill-tools { color: var(--body); }
+.about-practice { margin-top: 24px; }
+.about-practice .skill-item { padding-bottom: 0; }
 footer { display: flex; justify-content: space-between; gap: 16px; padding: 24px 0 32px; margin-top: 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
 .footer-separator { margin: 0 8px; }
 @media (min-width: 769px) and (max-height: 760px) {

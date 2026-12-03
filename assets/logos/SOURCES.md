@@ -7,3 +7,5 @@
 - `xbotics.png`: wordmark cropped from the community poster in the Xbotics handbook, `assets/community/xbotics-talk-qr-poster.png`: https://github.com/Xbotics-Embodied-AI-club/Xbotics-Embodied-AI-Handbook
 
 Assets are stored locally for reliable loading. Crops retain the original marks and colors.
+
+- `xbotics-wordmark.png`: cropped from the original white-background Xbotics wordmark in `Xbotics-Embodied-Guide/files/images/Xbotics.png`. Only outer whitespace removed; original aspect ratio retained. Replaces the poster crop in the experience section.

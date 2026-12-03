@@ -139,6 +139,22 @@
     try { localStorage.setItem('jinfeng-language', language); } catch (_) {}
   });
 
+  document.querySelectorAll('.preview-button').forEach(button => {
+    const details = document.getElementById(button.getAttribute('aria-controls'));
+    button.addEventListener('click', () => {
+      details.open = !details.open;
+      if (details.open) {
+        details.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        const video = details.querySelector('video');
+        if (video) video.play().catch(() => {});
+      }
+    });
+    details.addEventListener('toggle', () => {
+      button.setAttribute('aria-expanded', String(details.open));
+      if (!details.open) details.querySelectorAll('video').forEach(video => video.pause());
+    });
+  });
+
   const viewer = document.querySelector('.media-viewer');
   const viewerImage = viewer.querySelector('img');
   const viewerZoom = viewer.querySelector('.viewer-zoom');

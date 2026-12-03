@@ -104,10 +104,23 @@ h2 { font-size: 21px; line-height: 1.5; font-weight: 500; letter-spacing: -.3px;
 h3 { font-size: 16px; font-weight: 600; line-height: 1.6; letter-spacing: -.15px; overflow-wrap: anywhere; }
 h3 a { color: var(--ink); }
 h3 a:hover { color: var(--accent); }
-.entry-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: 28px; margin-top: 20px; }
-.paper .entry-body { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-#bank-document-classification .entry-body { grid-template-columns: minmax(0, 1fr); }
-#bank-document-classification .entry-media { max-width: 900px; margin-inline: auto; }
+.entry-body { display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: start; gap: 28px; margin-top: 18px; }
+.entry-body > .entry-media > a { display: flex; align-items: center; height: 175px; padding: 6px; border-radius: 2px; }
+.entry-body > .entry-media > a img { height: 100%; object-fit: contain; }
+.entry-preview { min-width: 0; }
+.preview-button { display: block; position: relative; width: 100%; height: 175px; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); cursor: pointer; }
+.preview-button img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.video-preview img { object-fit: cover; }
+#mahjongbot .video-preview img { object-position: center 68%; }
+.preview-action { position: absolute; bottom: 9px; right: 9px; padding: 3px 9px; border-radius: 3px; background: #14202be8; color: white; font-size: 11px; }
+.preview-button:hover { border-color: var(--accent); }
+.entry-details { margin-top: 14px; font-size: 13px; }
+.entry-details > summary { width: fit-content; cursor: pointer; color: var(--accent); font-size: 12px; }
+.entry-details[open] > summary { margin-bottom: 18px; }
+.entry-detail-body { padding: 22px; background: var(--surface); border-top: 1px solid var(--line); }
+.entry-detail-body > .entry-media, .entry-detail-body > .media-stack { max-width: 760px; margin: 0 auto 24px; }
+.entry-detail-body > .portrait-media { max-width: 270px; }
+.entry-detail-body > .entry-copy { max-width: 840px; margin-inline: auto; }
 .entry-copy { min-width: 0; color: var(--body); font-size: 13px; line-height: 1.8; }
 .entry-copy p + p { margin-top: 11px; }
 .entry-copy strong { color: var(--ink); font-weight: 600; }
@@ -189,7 +202,7 @@ footer { display: flex; justify-content: space-between; gap: 16px; padding: 24px
   .sidebar-note { margin-top: 12px; }
 }
 @media (max-width: 1100px) {
-  .entry-body { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .entry-body { grid-template-columns: 240px minmax(0, 1fr); gap: 20px; }
   .section-subtitle { margin-left: 10px; font-size: 11px; }
   .resume-entry { grid-template-columns: 52px minmax(0, 1fr); gap: 10px 16px; }
   .resume-entry > .resume-date { grid-column: 1 / -1; }
@@ -197,6 +210,7 @@ footer { display: flex; justify-content: space-between; gap: 16px; padding: 24px
 }
 @media (max-width: 900px) and (min-width: 769px) {
   .entry-body { grid-template-columns: 1fr; }
+  .entry-body > .entry-media, .entry-preview { max-width: 300px; margin: 0; }
 }
 @media (max-width: 768px) {
   html { scroll-padding-top: 80px; }
@@ -235,7 +249,7 @@ footer { display: flex; justify-content: space-between; gap: 16px; padding: 24px
   .section-subtitle { font-size: 10px; margin-left: 9px; }
   .section-link { font-size: 10px; }
   .entry { padding: 20px 0 24px; }
-  .entry-body { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .entry-body { grid-template-columns: 240px minmax(0, 1fr); gap: 18px; }
   h3 { font-size: 15px; }
   .entry-label { font-size: 9px; }
   .posts a { gap: 12px; }
@@ -248,6 +262,9 @@ footer { display: flex; justify-content: space-between; gap: 16px; padding: 24px
   .resume-date span { display: inline; margin-left: 8px; }
   .award-list, .skill-grid { grid-template-columns: minmax(0, 1fr); }
   .entry-body { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .entry-body > .entry-media, .entry-preview { max-width: 360px; margin: 0; }
+  .entry-body > .entry-media > a, .preview-button { height: 190px; }
+  .entry-detail-body { padding: 14px; }
   .viewer-toolbar { align-items: flex-start; flex-direction: column; gap: 8px; }
   .viewer-toolbar > div { width: 100%; }
   .viewer-close { margin-left: auto; }
